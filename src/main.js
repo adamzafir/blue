@@ -46,6 +46,10 @@ const directionForKey = {
   KeyS: 'front',
   KeyA: 'left',
   KeyD: 'right',
+  ArrowUp: 'back',
+  ArrowDown: 'front',
+  ArrowLeft: 'left',
+  ArrowRight: 'right',
 };
 
 // Use the resting first pose from the same directional sheet that was last
@@ -89,10 +93,10 @@ function update(dt) {
 
   let horizontal = 0;
   let vertical = 0;
-  if (state.pressed.has('KeyA')) horizontal -= 1;
-  if (state.pressed.has('KeyD')) horizontal += 1;
-  if (state.pressed.has('KeyW')) vertical -= 1;
-  if (state.pressed.has('KeyS')) vertical += 1;
+  if (state.pressed.has('KeyA') || state.pressed.has('ArrowLeft')) horizontal -= 1;
+  if (state.pressed.has('KeyD') || state.pressed.has('ArrowRight')) horizontal += 1;
+  if (state.pressed.has('KeyW') || state.pressed.has('ArrowUp')) vertical -= 1;
+  if (state.pressed.has('KeyS') || state.pressed.has('ArrowDown')) vertical += 1;
 
   const isMoving = horizontal !== 0 || vertical !== 0;
   if (isMoving) {
